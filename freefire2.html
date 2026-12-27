@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Fire Mini</title>
+<style>
+body{margin:0;background:#111;color:white;text-align:center;font-family:sans-serif}
+h1{color:#ffcc00}
+#game{width:100%;height:350px;background:green;position:relative;overflow:hidden;border:3px solid yellow}
+#player{position:absolute;bottom:10px;left:45%;font-size:50px}
+#enemy{position:absolute;top:20px;left:40%;font-size:50px}
+#bullet{position:absolute;bottom:60px;left:50%;font-size:25px;display:none}
+button{padding:15px 25px;font-size:20px;margin:10px;border:none;border-radius:10px;background:#ffcc00}
+#fire{background:red;color:white}
+</style>
+</head>
+<body>
+<h1>🔥 FREE FIRE MINI 🔥</h1>
+<h2>Score: <span id="score">0</span></h2>
+<div id="game">
+<div id="enemy">👹</div>
+<div id="player">🔫</div>
+<div id="bullet">🔥</div>
+</div>
+<br>
+<button onclick="start()">START GAME</button>
+<button id="fire" onclick="fire()">FIRE 🔥</button>
+<script>
+let s=0, ex=40;
+function start(){ setInterval(()=>{ ex=Math.random()*80; document.getElementById('enemy').style.left=ex+'%'; },800); }
+function fire(){
+let b=document.getElementById('bullet');
+b.style.display='block'; b.style.bottom='60px';
+let y=60;
+let t=setInterval(()=>{
+y+=20; b.style.bottom=y+'px';
+if(y>300){
+clearInterval(t); b.style.display='none';
+if(Math.abs(50-(ex+5))<15){ s+=10; document.getElementById('score').innerText=s; alert('HEADSHOT! +10'); }
+}
+},30);
+}
+</script>
+</body>
+</html>
