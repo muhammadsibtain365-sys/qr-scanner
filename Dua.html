@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dua App</title>
+<style>
+body{margin:0;background:#0a3d2e;color:white;text-align:center;font-family:sans-serif;padding:10px}
+h1{color:#ffcc00;font-size:28px}
+.box{background:white;color:#222;margin:12px;padding:15px;border-radius:15px;text-align:right}
+.box h2{color:#0a3d2e;margin:0;font-size:20px;text-align:left}
+.arabic{font-size:26px;line-height:1.8}
+.urdu{font-size:16px;color:#555}
+button{background:#ffcc00;border:none;padding:8px 15px;border-radius:20px;margin-top:5px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>🤲 DUA APP 🤲</h1>
+<p>Roz ki Masnoon Duain</p>
+
+<div class="box">
+<h2>1. Khane se Pehle ki Dua</h2>
+<p class="arabic">بِسْمِ اللّٰهِ وَعَلٰى بَرَكَةِ اللّٰهِ</p>
+<p class="urdu">Allah ke naam se shuru, Allah ki barkat par.</p>
+<button onclick="speak('Bismillahi wa ala barakatillah')">🔊 Suno</button>
+</div>
+
+<div class="box">
+<h2>2. Khane ke Baad ki Dua</h2>
+<p class="arabic">اَلْحَمْدُ لِلّٰهِ الَّذِيْ اَطْعَمَنَا وَسَقَانَا</p>
+<p class="urdu">Shukar hai Allah ka jisne hume khilaya pilaya.</p>
+<button onclick="speak('Alhamdulillahillazi atamana wa saqana')">🔊 Suno</button>
+</div>
+
+<div class="box">
+<h2>3. Sone ki Dua</h2>
+<p class="arabic">اَللّٰهُمَّ بِاسْمِكَ اَمُوْتُ وَاَحْيَا</p>
+<p class="urdu">Aye Allah! Tere naam se marta hun aur jeeta hun.</p>
+<button onclick="speak('Allahumma bismika amootu wa ahya')">🔊 Suno</button>
+</div>
+
+<div class="box">
+<h2>4. Sone se Uthne ki Dua</h2>
+<p class="arabic">اَلْحَمْدُ لِلّٰهِ الَّذِيْ اَحْيَانَا بَعْدَ مَا اَمَاتَنَا</p>
+<p class="urdu">Shukar hai Allah ka jisne marne ke baad zinda kiya.</p>
+<button onclick="speak('Alhamdulillahillazi ahyana bada ma amatana')">🔊 Suno</button>
+</div>
+
+<div class="box">
+<h2>5. Ghar se Nikalne ki Dua</h2>
+<p class="arabic">بِسْمِ اللّٰهِ تَوَكَّلْتُ عَلَى اللّٰهِ</p>
+<p class="urdu">Allah ke naam se, Allah par bharosa kiya.</p>
+<button onclick="speak('Bismillahi tawakkaltu alallah')">🔊 Suno</button>
+</div>
+
+<div class="box">
+<h2>6. Safar ki Dua</h2>
+<p class="arabic">سُبْحَانَ الَّذِيْ سَخَّرَ لَنَا هٰذَا</p>
+<p class="urdu">Paak hai wo jisne is sawari ko hamare bas me kiya.</p>
+<button onclick="speak('Subhanallazi sakhkhara lana haza')">🔊 Suno</button>
+</div>
+
+<script>
+function speak(t){ let s=new SpeechSynthesisUtterance(t); speechSynthesis.speak(s); }
+</script>
+</body>
+</html>
