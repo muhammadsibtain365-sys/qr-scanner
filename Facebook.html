@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShiaBook - By Muhammad Sibtain</title>
+<style>
+body{margin:0;background:#f0f2f5;font-family:sans-serif}
+.top{background:#06281e;color:white;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.top b{font-size:22px;color:#ffcc00}
+.top button{background:#ffcc00;border:none;padding:8px 12px;border-radius:20px;font-weight:bold}
+.profile{background:white;margin:10px;padding:15px;border-radius:12px;text-align:center}
+.profile img{width:90px;height:90px;border-radius:50%;border:3px solid #ffcc00}
+.postbox{background:white;margin:10px;padding:12px;border-radius:12px}
+.postbox input{width:95%;padding:10px;border-radius:20px;border:1px solid #ccc}
+.post{background:white;margin:10px;padding:12px;border-radius:12px}
+.post .head{display:flex;align-items:center;gap:10px}
+.post .head img{width:45px;height:45px;border-radius:50%}
+.btns{display:flex;justify-content:space-around;margin-top:10px;border-top:1px solid #eee;padding-top:8px}
+.btns button{border:none;background:none;font-weight:bold;font-size:15px}
+.menu{display:flex;justify-content:space-around;background:white;padding:10px;margin:10px;border-radius:12px}
+.menu button{border:none;background:#f0f2f5;padding:8px 12px;border-radius:20px;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="top"><b>ShiaBook</b><button>🔔 3</button></div>
+
+<div class="profile">
+<img src="https://i.pravatar.cc/150?img=12">
+<h2>Muhammad Sibtain ❤️</h2>
+<p>Shia Islamic App | Namaz • Dua • Ziyarat</p>
+<button onclick="alert('Follow ho gaya!')" style="background:#06281e;color:white;padding:8px 20px;border:none;border-radius:20px">+ Follow</button>
+</div>
+
+<div class="menu">
+<button onclick="showApp('namaz')">🕌 Namaz</button>
+<button onclick="showApp('dua')">🤲 Dua</button>
+<button onclick="showApp('ziyarat')">🕌 Ziyarat</button>
+<button onclick="showApp('quran')">📖 Quran</button>
+</div>
+
+<div class="postbox">
+<input id="myPost" placeholder="Kuch likho... Dua, Namaz, Ziyarat?">
+<br><br><button onclick="addPost()" style="background:#ffcc00;border:none;padding:10px 20px;border-radius:20px;font-weight:bold;width:100%">📝 Post Karo</button>
+</div>
+
+<div id="feed">
+<div class="post">
+<div class="head"><img src="https://i.pravatar.cc/150?img=12"><div><b>Muhammad Sibtain</b><br><small>Abhi • Kot Rajputana</small></div></div>
+<p>🕌 Aaj Namaz ka waqt yaad rakho! Fajr, Zuhr, Asr, Maghrib, Isha. Allah hum sab ki namaz qabool kare. Ameen 🤲</p>
+<img src="https://images.unsplash.com/photo-1519791883288-dc8bd696e667?w=600" style="width:100%;border-radius:10px">
+<div class="btns"><button onclick="like(this)">👍 Like (<span>0</span>)</button><button onclick="comment(this)">💬 Comment</button><button>↗️ Share</button></div>
+</div>
+
+<div class="post">
+<div class="head"><img src="https://i.pravatar.cc/150?img=32"><div><b>Ziyarat Group</b><br><small>2 ghante pehle</small></div></div>
+<p>🤲 Dua e Kumayl: Allahumma inni asaluka birahmatikal lati wasiat kulla shay...</p>
+<div class="btns"><button onclick="like(this)">👍 Like (<span>12</span>)</button><button onclick="comment(this)">💬 Comment</button><button>↗️ Share</button></div>
+</div>
+
+<div class="post">
+<div class="head"><img src="https://i.pravatar.cc/150?img=45"><div><b>Quran Daily</b><br><small>5 ghante pehle</small></div></div>
+<p>📖 Ayat-ul-Kursi roz parho, har Namaz ke baad. Bohat fazilat hai.</p>
+<div class="btns"><button onclick="like(this)">👍 Like (<span>25</span>)</button><button onclick="comment(this)">💬 Comment</button><button>↗️ Share</button></div>
+</div>
+</div>
+
+<p style="text-align:center;color:#888">© ShiaBook - Made by Muhammad Sibtain</p>
+
+<script>
+function like(btn){ let s=btn.querySelector('span'); s.innerText=parseInt(s.innerText)+1; btn.style.color='blue'; }
+function comment(btn){ let c=prompt('Comment likho:'); if(c) alert('Tumhara comment: '+c); }
+function addPost(){ let t=document.getElementById('myPost').value; if(!t) return alert('Pehle kuch likho'); let d=document.createElement('div'); d.className='post'; d.innerHTML='<div class=head><img src=https://i.pravatar.cc/150?img=12><div><b>Muhammad Sibtain</b><br><small>Abhi</small></div></div><p>'+t+'</p><div class=btns><button onclick=like(this)>👍 Like (<span>0</span>)</button><button onclick=comment(this)>💬 Comment</button><button>↗️ Share</button></div>'; document.getElementById('feed').prepend(d); document.getElementById('myPost').value=''; }
+function showApp(x){ if(x=='namaz') alert('Namaz: Fajr, Zuhr, Asr, Maghrib, Isha'); if(x=='dua') alert('Dua e Kumayl, Dua e Tawassul'); if(x=='ziyarat') alert('Ziyarat e Ashura - Assalamu Alaika Ya Aba Abdillah'); if(x=='quran') window.open('https://quran.com/ur'); }
+</script>
+</body>
+</html>
