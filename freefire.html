@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>【entity-Free Fire¦canonical_name=Free Fire】 Mini</title>
+<style>
+body{background:#000;color:#fff;text-align:center;font-family:Arial;margin:0;overflow:hidden}
+#game{position:relative;width:100%;height:420px;background:green;border:3px solid yellow;overflow:hidden}
+#player{position:absolute;width:50px;height:50px;font-size:40px;left:45%;top:70%}
+.enemy{position:absolute;width:45px;height:45px;font-size:35px}
+.bullet{position:absolute;width:8px;height:15px;background:yellow}
+button{padding:12px;font-size:20px;border:none;border-radius:10px;margin:3px}
+.move{background:#333;color:#fff;width:60px;height:60px}
+#fire{background:red;color:#fff;width:90px;height:90px;border-radius:50%;font-size:25px}
+</style>
+</head>
+<body>
+<h2>🔥 FREE FIRE MINI 🔥</h2>
+<h3 id="info">Score: 0 | HP: 100</h3>
+<div id="game"><div id="player">🧑‍🚀</div></div>
+<br>
+<button class="move" onclick="movePlayer('left')">⬅️</button>
+<button class="move" onclick="movePlayer('up')">⬆️</button>
+<button class="move" onclick="movePlayer('down')">⬇️</button>
+<button class="move" onclick="movePlayer('right')">➡️</button>
+<button id="fire" onclick="shoot()">🔫<br>FIRE</button>
+<br><button onclick="startGame()" style="background:orange;padding:15px 30px">START GAME</button>
+
+<script>
+let player=document.getElementById("player");
+let gameBox=document.getElementById("game");
+let px=45, py=70, score=0, hp=100, started=false, enemyTimer;
+
+function startGame(){
+  if(started) return;
+  started=true; score=0; hp=100; px=45; py=70;
+  update(); player.style.left=px+"%"; player.style.top=py+"%";
+  gameBox.querySelectorAll(".enemy,.bullet").forEach(e=>e.remove());
+  clearInterval(enemyTimer);
+  enemyTimer=setInterval(makeEnemy,1200);
+}
+function update(){
+  document.getElementById("info").innerText="Score: "+score+" | HP: "+hp;
+  if(hp<=0){ clearInterval(enemyTimer); started=false; alert("Game Over! Score: "+score); }
+}
+function movePlayer(d){
+  if(!started) return;
+  if(d=="left" && px>0) px-=5;
+  if(d=="right" && px<90) px+=5;
+  if(d=="up" && py>5) py-=5;
+  if(d=="down" && py<80) py+=5;
+  player.style.left=px+"%"; player.style.top=py+"%";
+}
+function shoot(){
+  if(!started) return;
+  let b=document.createElement("div");
+  b.className="bullet";
+  b.style.left=(px+3)+"%"; b.style.top=py+"%";
+  gameBox.appendChild(b);
+  let t=setInterval(()=>{
+    let top=parseFloat(b.style.top)-3;
+    b.style.top=top+"%";
+    if(top<0){ clearInterval(t); b.remove(); return; }
+    document.querySelectorAll(".enemy").forEach(e=>{
+      let ex=parseFloat(e.style.left), ey=parseFloat(e.style.top);
+      if(Math.abs(ex-(px+3))<6 && Math.abs(ey-top)<6){
+        e.innerText="💥"; score+=10; update();
+        setTimeout(()=>e.remove(),150); b.remove(); clearInterval(t);
+      }
+    });
+  },30);
+}
+function makeEnemy(){
+  if(!started) return;
+  let e=document.createElement("div");
+  e.className="enemy"; e.innerText="👹";
+  e.style.left=Math.random()*85+"%"; e.style.top="0%";
+  gameBox.appendChild(e);
+  let t=setInterval(()=>{
+    if(!started){ clearInterval(t); return; }
+    let top=parseFloat(e.style.top)+2;
+    e.style.top=top+"%";
+    if(top>78){
+      hp-=10; update(); e.remove(); clearInterval(t);
+    }
+  },80);
+}
+</script>
+</body>
+</html>
